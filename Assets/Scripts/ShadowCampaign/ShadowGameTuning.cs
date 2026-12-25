@@ -22,7 +22,7 @@ public static class ShadowGameTuning
     public const float ApprenticeStartingEnergy = 80f;
     public const float ApprenticeDrainPerSecond = 8f;
     public const float ApprenticeTimeLimit = 120f;
-    public const float KeeperStartingEnergy = 45f;
+    public const float KeeperStartingEnergy = 55f;
     public const float KeeperDrainPerSecond = 16f;
     public const float KeeperTimeLimit = 75f;
 

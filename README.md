@@ -1,60 +1,35 @@
-# Shadow Switch — The Last Beacon | Homework 6, Part A
+# Shadow Switch 2D — Homework 8
 
-[Play on itch.io](https://projectgame12.itch.io/shadow-switch-homework-6) · [Independent 3D version](https://github.com/pojectgame12/Homework6-ShadowSwitch3D)
+## Week 8 submission
 
-## Concept and opening
-Noor and Maya must restore light to the valley. Aim the ancient lamp at the obelisk to turn shadows into a solid bridge. Recover crystals and reach the exit while managing lamp energy and time.
+- [Part A: dynamic game design](dynamic.md)
+- [Part B: Unity Cloud authentication and saving](HOMEWORK8_CLOUD.md)
+- [Part C: human playtest protocol and report](Playtest/README.md)
+- [Homework 7 questions](PLAYTEST_QUESTIONS.md)
 
-The dedicated opening scene presents four seconds of story followed by action-driven instructions: move, jump, activate the lamp, aim it, and collect a crystal and cross the bridge. The player advances by performing actions rather than waiting for fixed tutorial timers. The opening is designed for the first 30 seconds of play; its duration depends on player input. [Tutorial configuration and progression](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Scripts/Homework6/ShadowTutorial.cs#L8-L48) · [On-screen instructions](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Scripts/Homework6/ShadowTutorial.cs#L50-L66).
+**Play the Homework 8 build:** [Shadow Switch 2D — itch.io](https://projectgame12.itch.io/shadow-switch-2d-homework-8)
 
-## Controls
-| Action | Input |
-|---|---|
-| Move | A/D or left/right arrows |
-| Jump | Space or W |
-| Toggle lamp nearby | E |
-| Aim lamp | J/L or click the obelisk |
+**Status (21 December 2026):** Unity Cloud account creation, saving and restoring progress have been demonstrated in the Unity Editor. The Homework 8 WebGL build has been published; the public page is accessible. End-to-end browser gameplay and cloud integration checks, GitHub publication/CI verification and human playtests are not independently verified here. See [recorded evidence](Screenshots/README.md). Do not submit the blank report template as actual evidence.
 
-## Level selection and world building
-The main menu provides direct access to the opening and all three difficulty levels, independently of campaign progression. Story Campaign is also available.
+## Previous work: Homework 7
 
-| Level | Design |
-|---|---|
-| Easy — First Bridge | Wide optional practice step and original shadow bridge |
-| Medium — Lost Archive | Two raised platforms and an elevated second crystal |
-| Hard — Grey Warden | Three narrower ascending ledges, elevated crystal and existing moving sentinel |
+[Previous build on itch.io](https://projectgame12.itch.io/shadow-switch-homework-6) · [Homework 6 documentation](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/23f5c64d31288cd596ef66571796808e559b6513/README.md)
 
-The new platforms use sprite renderers and BoxCollider2D; decorative beacons use ShadowMapPulse. See [menu](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Scripts/UI/GameMenuUI.cs#L23-L40), [map layouts](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Editor/Homework6MapInstaller.cs#L42-L64), and [geometry and animated beacons](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Editor/Homework6MapInstaller.cs#L73-L99). EchoShift is not included in the [enabled build scenes](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/ProjectSettings/EditorBuildSettings.asset#L7-L46).
+## Game
+Four selectable missions: Tutorial, Easy, Medium and Hard. The existing Shadow Switch game and art are retained. Aim the lamp to activate the bridge, collect the required crystals and reach the exit. See [implementation, controls and level details](README_HW7.md).
 
-## Implementation
-| Component | Responsibility and source |
-|---|---|
-| PlayerController | [Movement, impulse jump and ground detection](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Scripts/Player/PlayerController.cs#L41-L89) |
-| LampController | [Lamp input, alignment, energy and recharge](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Scripts/World/LampController.cs#L79-L130) |
-| ShadowBridge | [Bridge state and physical collider](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Scripts/World/ShadowBridge.cs#L13-L37) |
-| GameSession | [Level configuration, crystal collection, goal and outcome](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Scripts/Game/GameSession.cs#L58-L119) |
-| ShadowCampaignProgress | [Campaign and practice progression](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Scripts/ShadowCampaign/ShadowCampaignProgress.cs) |
-| ShadowTutorial | [Inspector-adjustable tutorial parameters](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Scripts/Homework6/ShadowTutorial.cs#L8-L13) |
+## Homework 7: playtesting
+- [Five playtest questions](PLAYTEST_QUESTIONS.md)
+- [Bot feedback and preliminary answers](BOT_FEEDBACK.md)
+- [Actual measurements (18 trials)](BOT_MEASUREMENTS.csv)
+- [PlayMode test suite](Assets/Tests/PlayMode/BotPlayModeTests.cs) · [EditMode tests](Assets/Tests/Editor/ShadowSwitch2DTests.cs)
 
-Movement speed and jump speed can be configured through level settings; tutorial timing, movement thresholds, energy and time limits are serialized. Player ground-probe and death thresholds and lamp rotation/beam settings are also serialized in the Inspector. Structural constants and authored layout/UI coordinates remain in code.
+The bots use the game's ordinary input mechanisms and observe gameplay events. Test code depends on the game, not the reverse. No forced wins or teleportation are used by the bots.
 
-## Unit tests
-Unity EditMode: **13 passed, 0 failed, 0 skipped**, according to the committed [test results](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/TestResults_20261130_230705.xml#L1-L3). Tests cover lamp alignment and energy, missing obelisk, recharge, bridge collision, campaign scene selection, session rules and tutorial progression. [Test code](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/main/Assets/Tests/Editor/ShadowSwitch2DTests.cs#L52-L153).
+## Recorded local verification
+- EditMode: 13/13 in the earlier run; final rerun pending.
+- PlayMode: final suite passed according to the user's local Unity run; the attached measurements record 18 trials. Simple: 2/4; advanced: 14/14. The advanced bot completed all four levels; the simple bot did not finish Medium and lost Hard.
+- These preliminary experiments do not establish optimal balance or verify every randomized layout.
 
-## Run locally
-Open the repository as a Unity project using Unity 6000.3.25f1. Open `Assets/Scenes/MainMenu.unity` and press Play. For tests, use Window > General > Test Runner > EditMode > Run All. For a browser build, select Web in Build Profiles and keep MainMenu first.
-
-## Verification scope
-EditMode tests are not a substitute for a complete playthrough. Verify the opening runs for at least 30 seconds without errors and each level can be completed in the published browser build.
-
-## Earlier design and implementation traceability
-- [Player experience: challenge, difficulty, flow and feedback](https://github.com/pojectgame12/HomeWork4/blob/main/dramatic-elements.md#L21-L59).
-- [Emotions and narrative introduction](https://github.com/pojectgame12/HomeWork4/blob/main/dramatic-elements.md#L75-L94).
-- [Prior worldbuilding and world rules](https://github.com/pojectgame12/HomeWork4/blob/main/dramatic-elements.md#L147-L165).
-- [Earlier gameplay boundaries, win/loss conditions and physics](https://github.com/pojectgame12/HomeWork4/blob/main/README.md#core-game-loop-and-winloss-conditions).
-- [Homework 5 campaign plan and narrative progression](https://github.com/pojectgame12/HomeWork4/blob/main/README_HOMEWORK5.md#implemented-game-overview).
-
-These are the available earlier design references; the gameplay boundaries link refers to the prior implementation documentation, not a separately verified formal boundaries design document.
-
-## Continuous integration
-The course-provided GitHub Actions C# linter is configured to run on pushes and pull requests. Check the latest commit in the Actions tab for the actual result. A successful historical unit-test run does not establish a successful lint run.
+## Run and submission
+Open the existing project in Unity 6000.3.25f1. See [the detailed instructions](README_HW7.md) for the scene and controls. Export final Unity XML results, verify all four missions in the Web build, commit source and actual reports, confirm the unchanged course linter passes on the final commit, and verify the published itch.io link. The Homework 8 itch.io page is published; verify gameplay and cloud round-trip in the deployed build on a WebGL-capable browser. The final push and linter result still require confirmation.

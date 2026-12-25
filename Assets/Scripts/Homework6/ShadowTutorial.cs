@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>Action-driven guidance for the dedicated Homework 6 opening scene.</summary>
+/// <summary>Action-driven guidance for the dedicated opening scene.</summary>
 [DefaultExecutionOrder(-10001)]
 public sealed class ShadowTutorial : MonoBehaviour
 {
@@ -20,8 +20,15 @@ public sealed class ShadowTutorial : MonoBehaviour
     {
         ShadowCampaignProgress.LeaveCampaign();
         LevelController level = FindFirstObjectByType<LevelController>();
-        if (level == null || level.Settings == null) { enabled = false; return; }
-        settings = Instantiate(level.Settings);
+        if (level == null)
+        {
+            Debug.LogError("Shadow Tutorial: missing LevelController.");
+            enabled = false;
+            return;
+        }
+        // Older tutorial scenes have an empty settings reference. Use the normal
+        // LevelSettings defaults, then apply the tutorial's authored values.
+        settings = level.Settings != null ? Instantiate(level.Settings) : ScriptableObject.CreateInstance<LevelSettings>();
         settings.startingEnergy = energy;
         settings.drainPerSecond = drain;
         settings.timeLimitSeconds = timeLimit;

@@ -1,4 +1,5 @@
 using System;
+using ShadowHomework8;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -118,6 +119,10 @@ public sealed class LampController : MonoBehaviour
         bool current = BridgeConditionsMet;
         if (current == lastBridgeState) return;
         lastBridgeState = current;
+        if (current)
+        {
+            CloudAccount.BridgeActivated();
+        }
         BridgeConditionsChanged?.Invoke(current);
     }
 

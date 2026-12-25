@@ -4,7 +4,9 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public sealed class CrystalPickup : MonoBehaviour
 {
-    public float energyReward = 25f;
+    private const float BobAngularSpeed = 2.8f;
+    private const float BobAmplitude = .12f;
+    public float energyReward = ShadowGameTuning.BaseCrystalEnergyReward;
     private Vector3 startPosition;
     private bool collected;
 
@@ -18,7 +20,7 @@ public sealed class CrystalPickup : MonoBehaviour
 
     private void Update()
     {
-        float bob = Mathf.Sin(Time.time * 2.8f) * .12f;
+        float bob = Mathf.Sin(Time.time * BobAngularSpeed) * BobAmplitude;
         transform.position = startPosition + new Vector3(0f, bob, 0f);
     }
 

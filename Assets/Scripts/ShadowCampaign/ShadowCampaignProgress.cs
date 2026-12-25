@@ -1,3 +1,4 @@
+using ShadowHomework8;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -6,7 +7,10 @@ public static class ShadowCampaignProgress
 {
     public enum Difficulty { Apprentice = 0, Explorer = 1, Keeper = 2 }
 
-    private const string Prefix = "ShadowCampaign.v1.";
+    private const string LegacyPrefix = "ShadowCampaign.v1.";
+    private const string OfflineScope = "guest";
+    private static string Prefix => CloudAccount.LocalCampaignScope == OfflineScope
+        ? LegacyPrefix : LegacyPrefix + CloudAccount.LocalCampaignScope + ".";
     public const int MaxStage = ShadowGameTuning.FinalStage;
     public static Difficulty SelectedDifficulty { get; private set; } = Difficulty.Explorer;
     public static int CurrentStage { get; private set; } = 1;

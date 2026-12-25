@@ -1,3 +1,4 @@
+using ShadowHomework8;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -23,6 +24,7 @@ public sealed class GameSession : MonoBehaviour
     public float remainingEnergy { get; private set; }
     public float elapsedSeconds { get; private set; }
     public bool completed { get; private set; }
+    public string LastPlayedScene { get; private set; } = "Level02";
     public int RequiredCrystals => settings != null ? settings.requiredCrystals : ShadowGameTuning.InitialRequiredCrystals;
     public float TimeLimit => settings != null ? settings.timeLimitSeconds : ShadowGameTuning.BaseTimeLimit;
     public float TimeRemaining => Mathf.Max(0f, TimeLimit - (Time.time - levelStartTime));
@@ -59,6 +61,7 @@ public sealed class GameSession : MonoBehaviour
 
     public void BeginLevel()
     {
+        LastPlayedScene = SceneManager.GetActiveScene().name;
         totalAttempts++;
         crystalsCollected = 0;
         remainingEnergy = settings != null ? settings.startingEnergy : ShadowGameTuning.BaseStartingEnergy;
@@ -67,16 +70,25 @@ public sealed class GameSession : MonoBehaviour
         transitioning = false;
         levelStartTime = Time.time;
         MobileInputState.Clear();
+        int missionIndex = Homework8Game.MissionIndex(LastPlayedScene);
+        string profile = LastPlayedScene == "ShadowTutorial"
+            ? "Tutorial" : ShadowCampaignProgress.SelectedDifficulty.ToString();
+        CloudAccount.Begin(missionIndex, profile, RequiredCrystals, remainingEnergy, -1);
     }
 
     private void OnCrystalCollected(float energyReward)
     {
         if (transitioning) return;
         crystalsCollected++;
+        CloudAccount.Observe(crystalsCollected, 0, remainingEnergy);
         GameEvents.RaiseStatusMessage("Crystal collected! " + crystalsCollected + "/" + RequiredCrystals);
     }
 
-    private void OnLampEnergyChanged(float energy) { remainingEnergy = Mathf.Max(0f, energy); }
+    private void OnLampEnergyChanged(float energy)
+    {
+        remainingEnergy = Mathf.Max(0f, energy);
+        CloudAccount.Observe(crystalsCollected, 0, remainingEnergy);
+    }
 
     private void OnGoalReached()
     {
@@ -97,6 +109,8 @@ public sealed class GameSession : MonoBehaviour
         transitioning = true;
         completed = true;
         RecordResult(energy);
+        CloudAccount.Observe(crystalsCollected, 0, remainingEnergy);
+        CloudAccount.Finish(CloudProgressData.Win);
         if (ShadowCampaignRuntime.Current != null)
         {
             ShadowCampaignRuntime.Current.RecordBeforeExit(true);
@@ -111,6 +125,8 @@ public sealed class GameSession : MonoBehaviour
         transitioning = true;
         completed = false;
         RecordResult(energy);
+        CloudAccount.Observe(crystalsCollected, 0, remainingEnergy);
+        CloudAccount.Finish(CloudProgressData.Loss);
         if (ShadowCampaignRuntime.Current != null)
         {
             ShadowCampaignRuntime.Current.RecordBeforeExit(false);

@@ -1,7 +1,8 @@
+using ShadowHomework8;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>Homework 4 menu retained, with an additional optional Shadow Switch story campaign.</summary>
+/// <summary>Main menu and classic/tutorial outcomes.</summary>
 public sealed class GameMenuUI : MonoBehaviour
 {
     public enum MenuType { Main, Victory, GameOver }
@@ -9,6 +10,11 @@ public sealed class GameMenuUI : MonoBehaviour
 
     private void OnGUI()
     {
+        if (CloudAccount.DialogOpen)
+        {
+            return;
+        }
+
         float scale = Mathf.Min(Screen.width / ShadowGameTuning.ReferenceScreenWidth, Screen.height / ShadowGameTuning.ReferenceScreenHeight);
         GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width - ShadowGameTuning.ReferenceScreenWidth * scale) * .5f,
             (Screen.height - ShadowGameTuning.ReferenceScreenHeight * scale) * .5f, 0f), Quaternion.identity, new Vector3(scale, scale, 1f));
@@ -23,18 +29,18 @@ public sealed class GameMenuUI : MonoBehaviour
         if (menuType == MenuType.Main)
         {
             GUI.Label(new Rect(320, 125, 640, 76), "SHADOW SWITCH", title);
-            GUI.Label(new Rect(330, 195, 620, 59), "Homework 6 | Choose any level", body);
+            GUI.Label(new Rect(330, 195, 620, 59), "Homework 7 | Choose any level", body);
             if (GUI.Button(new Rect(455, 259, 370, 57), "OPENING / TUTORIAL", button))
             {
                 ShadowCampaignProgress.LeaveCampaign();
                 OpenIfAvailable("ShadowTutorial");
             }
             if (GUI.Button(new Rect(455, 327, 370, 57), "EASY - FIRST BRIDGE", button))
-                ShadowCampaignProgress.StartPracticeStage(1, ShadowCampaignProgress.Difficulty.Apprentice);
+                ShadowCampaignProgress.StartPracticeStage(ShadowGameTuning.FirstStage, ShadowCampaignProgress.Difficulty.Apprentice);
             if (GUI.Button(new Rect(455, 395, 370, 57), "MEDIUM - LOST ARCHIVE", button))
-                ShadowCampaignProgress.StartPracticeStage(2, ShadowCampaignProgress.Difficulty.Explorer);
+                ShadowCampaignProgress.StartPracticeStage(ShadowGameTuning.ArchiveStage, ShadowCampaignProgress.Difficulty.Explorer);
             if (GUI.Button(new Rect(455, 463, 370, 57), "HARD - GREY WARDEN", button))
-                ShadowCampaignProgress.StartPracticeStage(3, ShadowCampaignProgress.Difficulty.Keeper);
+                ShadowCampaignProgress.StartPracticeStage(ShadowGameTuning.FinalStage, ShadowCampaignProgress.Difficulty.Keeper);
             if (GUI.Button(new Rect(455, 535, 370, 40), "STORY CAMPAIGN", button))
                 OpenIfAvailable("ShadowCampaignHub");
         }
@@ -46,7 +52,7 @@ public sealed class GameMenuUI : MonoBehaviour
                 session.remainingEnergy.ToString("0") + "%\nTime: " +
                 session.elapsedSeconds.ToString("0.0") + "s   Attempts: " + session.totalAttempts, body);
             if (GUI.Button(new Rect(470, 350, 340, 65), "PLAY AGAIN", button))
-                SceneManager.LoadScene("Level02");
+                OpenIfAvailable(session.LastPlayedScene);
             if (GUI.Button(new Rect(470, 442, 340, 65), "MAIN MENU", button))
                 SceneManager.LoadScene("MainMenu");
         }
@@ -56,7 +62,7 @@ public sealed class GameMenuUI : MonoBehaviour
             GUI.Label(new Rect(320, 225, 640, 110),
                 "The player fell, or time ran out.\nAim the light before crossing the bridge!", body);
             if (GUI.Button(new Rect(470, 350, 340, 65), "RETRY", button))
-                SceneManager.LoadScene("Level02");
+                OpenIfAvailable(session.LastPlayedScene);
             if (GUI.Button(new Rect(470, 442, 340, 65), "MAIN MENU", button))
                 SceneManager.LoadScene("MainMenu");
         }
@@ -65,8 +71,7 @@ public sealed class GameMenuUI : MonoBehaviour
 
     private static void OpenIfAvailable(string sceneName)
     {
-        if (Application.CanStreamedLevelBeLoaded(sceneName))
-            SceneManager.LoadScene(sceneName);
+        if (Application.CanStreamedLevelBeLoaded(sceneName)) SceneManager.LoadScene(sceneName);
         else Debug.LogWarning("Missing scene " + sceneName + ". Run Shadow Switch > Install Campaign if needed.");
     }
 }
