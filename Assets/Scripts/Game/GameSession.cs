@@ -61,8 +61,11 @@ public sealed class GameSession : MonoBehaviour
 
     public void BeginLevel()
     {
-        LastPlayedScene = SceneManager.GetActiveScene().name;
-        totalAttempts++;
+        if (!ShadowRaceLocal.Active)
+        {
+            LastPlayedScene = SceneManager.GetActiveScene().name;
+            totalAttempts++;
+        }
         crystalsCollected = 0;
         remainingEnergy = settings != null ? settings.startingEnergy : ShadowGameTuning.BaseStartingEnergy;
         elapsedSeconds = 0f;
@@ -73,26 +76,27 @@ public sealed class GameSession : MonoBehaviour
         int missionIndex = Homework8Game.MissionIndex(LastPlayedScene);
         string profile = LastPlayedScene == "ShadowTutorial"
             ? "Tutorial" : ShadowCampaignProgress.SelectedDifficulty.ToString();
-        CloudAccount.Begin(missionIndex, profile, RequiredCrystals, remainingEnergy, -1);
+        if (!ShadowRaceLocal.Active)
+            CloudAccount.Begin(missionIndex, profile, RequiredCrystals, remainingEnergy, -1);
     }
 
     private void OnCrystalCollected(float energyReward)
     {
-        if (transitioning) return;
+        if (transitioning || ShadowRaceLocal.Blocked) return;
         crystalsCollected++;
-        CloudAccount.Observe(crystalsCollected, 0, remainingEnergy);
+        if (!ShadowRaceLocal.Active) CloudAccount.Observe(crystalsCollected, 0, remainingEnergy);
         GameEvents.RaiseStatusMessage("Crystal collected! " + crystalsCollected + "/" + RequiredCrystals);
     }
 
     private void OnLampEnergyChanged(float energy)
     {
         remainingEnergy = Mathf.Max(0f, energy);
-        CloudAccount.Observe(crystalsCollected, 0, remainingEnergy);
+        if (!ShadowRaceLocal.Active) CloudAccount.Observe(crystalsCollected, 0, remainingEnergy);
     }
 
     private void OnGoalReached()
     {
-        if (transitioning) return;
+        if (transitioning || ShadowRaceLocal.Blocked) return;
         if (crystalsCollected < RequiredCrystals)
         {
             GameEvents.RaiseStatusMessage("Collect at least " + RequiredCrystals + " crystal(s) first!");
@@ -105,10 +109,15 @@ public sealed class GameSession : MonoBehaviour
 
     public void FinishLevel(float energy)
     {
-        if (transitioning) return;
+        if (transitioning || ShadowRaceLocal.Blocked) return;
         transitioning = true;
         completed = true;
         RecordResult(energy);
+        if (ShadowRaceLocal.Active)
+        {
+            ShadowRaceLocal.Complete(true);
+            return;
+        }
         CloudAccount.Observe(crystalsCollected, 0, remainingEnergy);
         CloudAccount.Finish(CloudProgressData.Win);
         if (ShadowCampaignRuntime.Current != null)
@@ -121,10 +130,15 @@ public sealed class GameSession : MonoBehaviour
 
     public void FailLevel(float energy)
     {
-        if (transitioning) return;
+        if (transitioning || ShadowRaceLocal.Blocked) return;
         transitioning = true;
         completed = false;
         RecordResult(energy);
+        if (ShadowRaceLocal.Active)
+        {
+            ShadowRaceLocal.Complete(false);
+            return;
+        }
         CloudAccount.Observe(crystalsCollected, 0, remainingEnergy);
         CloudAccount.Finish(CloudProgressData.Loss);
         if (ShadowCampaignRuntime.Current != null)

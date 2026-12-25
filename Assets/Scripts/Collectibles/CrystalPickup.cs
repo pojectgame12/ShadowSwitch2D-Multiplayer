@@ -26,7 +26,7 @@ public sealed class CrystalPickup : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (collected || other.GetComponent<PlayerController>() == null) return;
+        if (collected || ShadowRaceLocal.Blocked || other.GetComponent<PlayerController>() == null) return;
         collected = true;
         GameEvents.RaiseCrystalCollected(energyReward);
         Destroy(gameObject);

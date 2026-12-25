@@ -43,6 +43,11 @@ public sealed class GameMenuUI : MonoBehaviour
                 ShadowCampaignProgress.StartPracticeStage(ShadowGameTuning.FinalStage, ShadowCampaignProgress.Difficulty.Keeper);
             if (GUI.Button(new Rect(455, 535, 370, 40), "STORY CAMPAIGN", button))
                 OpenIfAvailable("ShadowCampaignHub");
+            if (GUI.Button(new Rect(455, 615, 370, 52), "MULTIPLAYER RACE", button))
+            {
+                ShadowCampaignProgress.LeaveCampaign();
+                OpenIfAvailable(ShadowRaceLocal.SceneName);
+            }
         }
         else if (menuType == MenuType.Victory)
         {

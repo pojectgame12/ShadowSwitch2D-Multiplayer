@@ -1,3 +1,15 @@
+# Shadow Switch 2D — Multiplayer branch
+
+**Competitive race (two players) using Photon Fusion 2 Shared Mode**
+
+- [Game mode, setup, controls and publishing](MULTIPLAYER.md)
+- [Two-client acceptance checklist](MULTIPLAYER_TESTS.md)
+- [Screenshot evidence plan](Screenshots/Multiplayer/README.md)
+
+**Status:** Source prepared; official Photon SDK and Fusion App ID must be configured, then Unity compilation, live testing, screenshots, WebGL publishing and remote CI must be completed. This branch preserves previous Homework 8 content below. Its itch.io link is not the new multiplayer submission.
+
+---
+
 # Shadow Switch 2D — Homework 8
 
 ## Week 8 submission

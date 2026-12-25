@@ -30,6 +30,7 @@ public sealed class PlayerController : MonoBehaviour
 
     private void Start()
     {
+        if (ShadowRaceLocal.Blocked) body.simulated = false;
         LevelController level = FindFirstObjectByType<LevelController>();
         if (level != null && level.Settings != null)
         {
@@ -40,6 +41,7 @@ public sealed class PlayerController : MonoBehaviour
 
     private void Update()
     {
+        if (ShadowRaceLocal.Blocked) return;
         bool jumpPressed = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W);
         jumpPressed |= MobileInputState.ConsumeJump();
         if (jumpPressed && IsGrounded()) jumpQueued = true;
@@ -53,6 +55,15 @@ public sealed class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (ShadowRaceLocal.Active)
+        {
+            body.simulated = !ShadowRaceLocal.Blocked;
+            if (ShadowRaceLocal.Blocked)
+            {
+                jumpQueued = false;
+                return;
+            }
+        }
         float axis = 0f;
         if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) || MobileInputState.left) axis -= 1f;
         if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) || MobileInputState.right) axis += 1f;

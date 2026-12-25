@@ -44,5 +44,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ShadowTutorial.unity
     guid: b29e8439f22d252478c2f4609907e265
+  - enabled: 1
+    path: Assets/Scenes/ShadowRace.unity
+    guid: d98d521ec1444e50b31dbf26f50b4d5b
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

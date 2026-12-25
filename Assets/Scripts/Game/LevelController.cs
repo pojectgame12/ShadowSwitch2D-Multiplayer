@@ -16,10 +16,19 @@ public sealed class LevelController : MonoBehaviour
     private void Awake() { GameSession.Instance.Configure(settings); }
     private void OnEnable() { GameEvents.StatusMessage += ShowStatus; }
     private void OnDisable() { GameEvents.StatusMessage -= ShowStatus; }
-    private void Start() { GameSession.Instance.BeginLevel(); }
+    private void Start()
+    {
+        if (!ShadowRaceLocal.Active) GameSession.Instance.BeginLevel();
+    }
 
     private void Update()
     {
+        if (ShadowRaceLocal.Active)
+        {
+            if (!ShadowRaceLocal.Blocked && !GameSession.Instance.IsTransitioning &&
+                GameSession.Instance.TimeRemaining <= 0f) GameEvents.RaisePlayerDied();
+            return;
+        }
         if (Input.GetKeyDown(KeyCode.R)) SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         if (Input.GetKeyDown(KeyCode.Escape))
         {
@@ -38,6 +47,7 @@ public sealed class LevelController : MonoBehaviour
 
     private void OnGUI()
     {
+        if (ShadowRaceLocal.Active) return;
         GUIStyle label = new GUIStyle(GUI.skin.label)
         {
             fontSize = Mathf.Max(17, Mathf.RoundToInt(Screen.height * .028f)),

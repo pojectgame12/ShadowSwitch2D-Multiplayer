@@ -79,6 +79,11 @@ public sealed class LampController : MonoBehaviour
 
     private void Update()
     {
+        if (ShadowRaceLocal.Blocked)
+        {
+            beam.enabled = false;
+            return;
+        }
         bool near = player != null && Vector2.Distance(player.position, transform.position) <= interactionRadius;
         bool mobileClick = MobileInputState.ConsumeLamp();
         if (near && (Input.GetKeyDown(KeyCode.E) || mobileClick) && energy > 0f)
@@ -121,7 +126,7 @@ public sealed class LampController : MonoBehaviour
         lastBridgeState = current;
         if (current)
         {
-            CloudAccount.BridgeActivated();
+            if (!ShadowRaceLocal.Active) CloudAccount.BridgeActivated();
         }
         BridgeConditionsChanged?.Invoke(current);
     }
