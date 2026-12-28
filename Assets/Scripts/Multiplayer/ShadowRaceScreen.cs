@@ -295,13 +295,17 @@ public sealed class ShadowRaceScreen : MonoBehaviour
         GUI.depth = OverlayDepth;
         GUIStyle title = new GUIStyle(GUI.skin.label)
         {
-            fontSize = 38, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter
+            fontSize = 38,
+            fontStyle = FontStyle.Bold,
+            alignment = TextAnchor.MiddleCenter  
         };
         title.normal.textColor = Teal;
         GUIStyle hudTitle = new GUIStyle(title) { fontSize = 27 };
         GUIStyle body = new GUIStyle(GUI.skin.label)
         {
-            fontSize = 22, alignment = TextAnchor.MiddleCenter, wordWrap = true
+            fontSize = 22,
+            alignment = TextAnchor.MiddleCenter,
+            wordWrap = true
         };
         body.normal.textColor = Color.white;
         GUIStyle button = new GUIStyle(GUI.skin.button) { fontSize = 22, fontStyle = FontStyle.Bold };
