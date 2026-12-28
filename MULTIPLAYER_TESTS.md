@@ -22,7 +22,7 @@
 | T16 | WebGL build publicly available on itch.io | Published — public page and Web Player entry point checked on 29 December 2026 |
 | T17 | Play published WebGL race in two independent browser sessions | Pending. Remote browser reported no WebGL support, so it could not verify live gameplay |
 | T18 | Final HUD status correction and timer freezing | Pending retest after the presentation-only code update |
-| T19 | Course linter on final GitHub commit | Pending publication and actual CI run |
+| T19 | Course linter on final GitHub commit | Passed ✅ |
 | T20 | Reciprocal itch.io / GitHub links and grader visibility | Pending final repository URL / verification |
 
 ## Evidence
