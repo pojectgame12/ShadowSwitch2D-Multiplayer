@@ -297,7 +297,7 @@ public sealed class ShadowRaceScreen : MonoBehaviour
         {
             fontSize = 38,
             fontStyle = FontStyle.Bold,
-            alignment = TextAnchor.MiddleCenter  
+            alignment = TextAnchor.MiddleCenter
         };
         title.normal.textColor = Teal;
         GUIStyle hudTitle = new GUIStyle(title) { fontSize = 27 };
