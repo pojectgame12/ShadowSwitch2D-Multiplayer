@@ -1,47 +1,118 @@
-# Shadow Switch 2D — Multiplayer branch
+# ShadowSwitch 2D — Multiplayer
 
-**Competitive race (two players) using Photon Fusion 2 Shared Mode**
+A two-player competitive platform race built on the original Shadow Switch 2D game using Unity 6.3 LTS and Photon Fusion 2 Shared Mode.
 
-- [Game mode, setup, controls and publishing](MULTIPLAYER.md)
-- [Two-client acceptance checklist](MULTIPLAYER_TESTS.md)
-- [Screenshot evidence plan](Screenshots/Multiplayer/README.md)
+**Play in your browser:** [ShadowSwitch 2D – Multiplayer on itch.io](https://projectgame12.itch.io/shadowswitch-2d-multiplayer)
 
-**Status:** Source prepared; official Photon SDK and Fusion App ID must be configured, then Unity compilation, live testing, screenshots, WebGL publishing and remote CI must be completed. This branch preserves previous Homework 8 content below. Its itch.io link is not the new multiplayer submission.
+- **Unity:** 6000.3.25f1
+- **Photon Fusion SDK:** 2.1.2 Stable (Build 2279)
+- **Game mode:** Competitive race, two players
+- **Network topology:** Photon Fusion Shared Mode
+- **Git branch:** `multiplayer` (the original single-player work is preserved)
 
----
+## Game design
 
-# Shadow Switch 2D — Homework 8
+Both players race through identical copies of the original Fading Light level. Each player must collect the required crystal, use the lamp to illuminate the shadow bridge, cross the gap and reach the exit before their opponent.
 
-## Week 8 submission
+The players cannot collide with each other or interfere with each other's local lamp or crystal. The remote player appears as a pink ghost. The game synchronizes the opponent's position, facing direction, crystal count, light energy and race status. A room coordinator shares the final result so that the winner and loser receive consistent outcomes.
 
-- [Part A: dynamic game design](dynamic.md)
-- [Part B: Unity Cloud authentication and saving](HOMEWORK8_CLOUD.md)
-- [Part C: human playtest protocol and report](Playtest/README.md)
-- [Homework 7 questions](PLAYTEST_QUESTIONS.md)
+The two-player limit and synchronized countdown ensure that both players start the same match. If both fail or both finish within the same coordinator evaluation tick, the game declares a draw. The room is cancelled if a player disconnects before a result is recorded. Shared Mode is suitable for a small class project, rather than a cheat-resistant competitive service.
 
-**Play the Homework 8 build:** [Shadow Switch 2D — itch.io](https://projectgame12.itch.io/shadow-switch-2d-homework-8)
+## How to play
 
-**Status (21 December 2026):** Unity Cloud account creation, saving and restoring progress have been demonstrated in the Unity Editor. The Homework 8 WebGL build has been published; the public page is accessible. End-to-end browser gameplay and cloud integration checks, GitHub publication/CI verification and human playtests are not independently verified here. See [recorded evidence](Screenshots/README.md). Do not submit the blank report template as actual evidence.
+1. Open the [published game](https://projectgame12.itch.io/shadowswitch-2d-multiplayer) and select **Run game**.
+2. Select **MULTIPLAYER RACE** at the bottom of the main menu.
+3. Player A selects **CREATE ROOM** and shares the six-character room code.
+4. Player B opens another running copy of the game, enters the same code and selects **JOIN ROOM**.
+5. Wait until the room has two players and the countdown ends.
+6. Collect the crystal, activate the shadow bridge and race towards the exit.
+7. Select **LEAVE ROOM** after the results to return to the menu and start a new match.
 
-## Previous work: Homework 7
+Both clients must connect using the same Photon application, region and compatible build.
 
-[Previous build on itch.io](https://projectgame12.itch.io/shadow-switch-homework-6) · [Homework 6 documentation](https://github.com/pojectgame12/Homework6-ShadowSwitch2D/blob/23f5c64d31288cd596ef66571796808e559b6513/README.md)
+| Input | Action |
+|---|---|
+| A / D or Left / Right | Move |
+| Space / W | Jump |
+| E | Toggle the lamp |
+| J / L or mouse | Aim the lamp |
+| On-screen arrow, LIGHT, JUMP, − and + buttons | Touch-style controls |
 
-## Game
-Four selectable missions: Tutorial, Easy, Medium and Hard. The existing Shadow Switch game and art are retained. Aim the lamp to activate the bridge, collect the required crystals and reach the exit. See [implementation, controls and level details](README_HW7.md).
+## Screenshots from the actual two-player test
 
-## Homework 7: playtesting
-- [Five playtest questions](PLAYTEST_QUESTIONS.md)
-- [Bot feedback and preliminary answers](BOT_FEEDBACK.md)
-- [Actual measurements (18 trials)](BOT_MEASUREMENTS.csv)
-- [PlayMode test suite](Assets/Tests/PlayMode/BotPlayModeTests.cs) · [EditMode tests](Assets/Tests/Editor/ShadowSwitch2DTests.cs)
+The screenshots below were captured on **28 December 2026** during a local test using a Unity Editor client and a Windows standalone build. They are not mock-ups.
 
-The bots use the game's ordinary input mechanisms and observe gameplay events. Test code depends on the game, not the reverse. No forced wins or teleportation are used by the bots.
+### 1. Multiplayer entry
 
-## Recorded local verification
-- EditMode: 13/13 in the earlier run; final rerun pending.
-- PlayMode: final suite passed according to the user's local Unity run; the attached measurements record 18 trials. Simple: 2/4; advanced: 14/14. The advanced bot completed all four levels; the simple bot did not finish Medium and lost Hard.
-- These preliminary experiments do not establish optimal balance or verify every randomized layout.
+The original single-player menu remains available, with an additional Multiplayer Race button.
 
-## Run and submission
-Open the existing project in Unity 6000.3.25f1. See [the detailed instructions](README_HW7.md) for the scene and controls. Export final Unity XML results, verify all four missions in the Web build, commit source and actual reports, confirm the unchanged course linter passes on the final commit, and verify the published itch.io link. The Homework 8 itch.io page is published; verify gameplay and cloud round-trip in the deployed build on a WebGL-capable browser. The final push and linter result still require confirmation.
+![Main menu with Multiplayer Race](Screenshots/Multiplayer/01-main-menu.webp)
+
+### 2. Create a room and wait for another player
+
+The first client successfully connects to Photon, creates a room and displays a six-character code and the 1/2-player status. A second client uses the code to join.
+
+![Room created with one connected player](Screenshots/Multiplayer/02-create-room.webp)
+
+### 3. Two connected players and synchronized interaction
+
+Both players are in room B3AE03. The local character and pink rival are visible. The local player has collected one crystal, while the opponent has not yet collected a crystal; the HUD also displays each player's light energy.
+
+![Two-player gameplay showing both players and their progress](Screenshots/Multiplayer/03-two-player-gameplay.webp)
+
+### 4. Consistent results
+
+In the same room, one player reached the exit and received **YOU WIN!**, while the other client received **YOU LOSE**. The test demonstrated consistent win/loss results on the two clients.
+
+| Winning client | Losing client |
+|---|---|
+| ![Winning client](Screenshots/Multiplayer/04-winner.webp) | ![Losing client](Screenshots/Multiplayer/05-loser.webp) |
+
+The result screenshots were taken before a final presentation-only adjustment to the rival status (the earlier build displayed "Cancelled" after a recorded result). The corrected HUD should display Won/Lost/Draw and keep the displayed time fixed at the recorded result. This cosmetic adjustment needs final retesting; the screenshots preserve the original observed result.
+
+## Implementation
+
+- `Assets/Scenes/ShadowRace.unity`: the dedicated multiplayer scene derived from the original level.
+- `Assets/Scripts/Multiplayer/ShadowRaceLocal.cs`: named race constants, local race state, code validation and decision rules.
+- `Assets/Scripts/Multiplayer/ShadowRaceScreen.cs`: room creation and joining, runner lifecycle, opponent HUD, countdown and results.
+- `Assets/Scripts/Multiplayer/ShadowRacePeer.cs`: Fusion `NetworkBehaviour` with synchronized player state and remote ghost rendering.
+- `Assets/Editor/ShadowRaceSetup.cs`: one-time setup menu for enabling Fusion and generating the network prefab.
+- `Assets/Tests/Editor/Multiplayer/ShadowRaceTests.cs`: 18 declared EditMode test cases for code validation and race-decision logic.
+
+Photon manages room connections and replication. The Shared Mode room coordinator determines the result, while each client retains its original gameplay physics. Constants cover the race capacity, room-code length, countdown and existing gameplay tuning.
+
+## Run the Unity project
+
+Open the project in Unity **6000.3.25f1**. The official Photon Fusion SDK is required. See [the multiplayer setup guide](MULTIPLAYER.md) for the SDK, App ID, generated prefab and build configuration. If the SDK is not present, import Fusion 2.1.2 and configure your own Fusion App ID locally. Missing Mono.Cecil can be resolved through Package Manager by installing `com.unity.nuget.mono-cecil`.
+
+Then open `Assets/Scenes/MainMenu.unity` and press Play. For a two-client desktop test, build for Windows via **File → Build Profiles → Windows**, start the standalone game and run the Editor client separately. For the browser build, use the Web platform and the same room configuration.
+
+## Test and publication status
+
+| Check | Result |
+|---|---|
+| Fusion SDK installed and Unity compilation | Confirmed locally before the final HUD adjustment |
+| Windows standalone build | Confirmed |
+| Room creation with Photon | Passed |
+| Second client joining the same room | Passed |
+| Two-player gameplay and rival state | Demonstrated |
+| Winner and loser agree on match result | Passed in the recorded match |
+| WebGL build and public itch.io page | Published; public page and Web Player entry point accessible |
+| Two-player race in published WebGL build | Pending final browser verification |
+| Final updated HUD / unusual race outcomes / EditMode test suite | Pending final verification |
+| GitHub Actions course linter | Verify against the final pushed commit |
+
+See the [detailed acceptance checklist](MULTIPLAYER_TESTS.md) for the distinction between observed and pending tests.
+
+## Previous work
+
+The original Shadow Switch 2D game, single-player levels, Homework 7 playtests and Homework 8 cloud progression remain available.
+
+- [Homework 8 cloud documentation](HOMEWORK8_CLOUD.md)
+- [Homework 7 documentation](README_HW7.md)
+- [Homework 8 published game](https://projectgame12.itch.io/shadow-switch-2d-homework-8)
+
+## References
+
+- [Photon Fusion Shared Mode — getting started](https://doc.photonengine.com/fusion/v2/tutorials/shared-mode-basics/1-getting-started)
+- [Photon Fusion Network Runner](https://doc.photonengine.com/fusion/v2/manual/network-runner)

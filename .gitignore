@@ -13,3 +13,11 @@
 *.tmp
 *.log
 *.zip
+
+# Local build outputs and downloaded SDK archives
+/MultiplayerBuild/
+/WebGL_Multiplayer/
+*.unitypackage
+
+# Local Photon App ID configuration: set it manually in the Fusion Hub after a fresh checkout.
+/Assets/Photon/Fusion/Resources/PhotonAppSettings.asset

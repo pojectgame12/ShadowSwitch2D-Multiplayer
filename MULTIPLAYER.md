@@ -1,10 +1,7 @@
 # Shadow Switch 2D — Competitive multiplayer (Photon Fusion 2)
 
-**Implementation status:** Source prepared; SDK configuration, Unity import/compile,
-two-client verification, real screenshots, remote CI and publication are pending.
-The original uploaded project was preserved in the local `homework8-backup` branch.
-This implementation is in `multiplayer`; the historical Homework 6 remote is not a
-submission destination.
+**Implementation status (29 December 2026):** Fusion 2.1.2 was installed and configured locally. A Unity Editor client and a Windows standalone client successfully connected, raced and displayed matching win/loss results. The WebGL build is published at [itch.io](https://projectgame12.itch.io/shadowswitch-2d-multiplayer). Final browser two-client verification, the updated HUD retest, GitHub publication and remote CI remain separate checks. See [recorded evidence](Screenshots/Multiplayer/README.md).
+The original uploaded project was preserved in the local `homework8-backup` branch. The implementation is in `multiplayer`; the historical Homework 6 remote is not a submission destination.
 
 ## Game mode
 
@@ -32,12 +29,11 @@ the match instead of silently awarding a win.
 1. Unzip the project. In Unity Hub open the directory containing **Assets**,
    **Packages** and **ProjectSettings**. Use Unity **6000.3.25f1**, the original project's version.
    Wait for package restoration and import.
-2. Create/sign in to a Photon account at https://dashboard.photonengine.com/ and create a
+2. For a fresh checkout without Fusion, create/sign in to a Photon account at https://dashboard.photonengine.com/ and create a
    new **Fusion** application. Download a compatible **Photon Fusion 2.1 SDK** (targeted API:
    Fusion 2.1.2) from https://doc.photonengine.com/fusion/v2/getting-started/sdk-download .
-   Import the official `.unitypackage` into this project. The SDK is deliberately not
-   bundled because it was absent from the backup. No fake implementation or App ID is included.
-3. Use the Fusion setup window (or Photon App Settings) to set your own **App Id Fusion**.
+   Import the official `.unitypackage` into this project. The SDK was absent from the original backup and was imported locally for the test. For distribution, follow Photon’s SDK license terms and make the dependency setup reproducible.
+3. If necessary, install the missing `com.unity.nuget.mono-cecil` package through Unity Package Manager. Use the Fusion setup window (or Photon App Settings) to set your own **App Id Fusion**.
    Configure identical fixed region (for example `eu`) for both clients and use the same
    project/build version and app ID. Do not add account passwords or dashboard keys to GitHub.
 4. Select **Shadow Switch > Multiplayer > 1 - Enable Fusion scripts**. It sets
@@ -91,7 +87,7 @@ the match instead of silently awarding a win.
 
 See [manual acceptance checklist](MULTIPLAYER_TESTS.md) and
 [screenshot capture instructions](Screenshots/Multiplayer/README.md).
-Add actual screenshots after testing. Build with Unity's Web platform (install WebGL
+The recorded screenshots are included. Add the final browser and CI screenshots after those tests. Build with Unity's Web platform (install WebGL
 Build Support if needed), use the project-wide scene list, and include the active
 `SHADOW_FUSION` definition. Unity must finish the build without errors. ZIP the contents
 of the Web build directory (index.html at archive root), upload to a new itch.io HTML
@@ -105,7 +101,7 @@ then `git push -u origin multiplayer`. Commit the generated network prefab, exac
 and settings needed for graders to build (subject to Photon's distribution terms), and screenshots.
 Verify the course linter's real status in GitHub Actions after the final push.
 Add the new itch.io URL to README and the GitHub URL to itch.io, then open all required
-submission links as a grader. The existing Homework 8 links are not the new submission.
+submission links as a grader. The new public game is already available at https://projectgame12.itch.io/shadowswitch-2d-multiplayer . Add the correct new GitHub URL to that page after publishing the repository.
 
 ## Official references
 

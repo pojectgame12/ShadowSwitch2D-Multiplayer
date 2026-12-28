@@ -35,6 +35,8 @@ public sealed class ShadowRaceScreen : MonoBehaviour
     private ShadowRacePeer opponent;
     private bool storedResult;
     private string storedResultTitle;
+    private string storedRivalStatus;
+    private int storedRemainingTime;
 #endif
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -267,12 +269,19 @@ public sealed class ShadowRaceScreen : MonoBehaviour
         bool won = (decision == ShadowRaceLocal.Decision.CoordinatorWins && isCoordinator) ||
             (decision == ShadowRaceLocal.Decision.OpponentWins && !isCoordinator);
         storedResultTitle = decision == ShadowRaceLocal.Decision.Draw ? "DRAW" : won ? "YOU WIN!" : "YOU LOSE";
+        string rivalResult = decision == ShadowRaceLocal.Decision.Draw ? "Draw" : won ? "Lost" : "Won";
+        storedRivalStatus = opponent == null
+            ? "Rival: " + rivalResult
+            : "Rival: " + opponent.Crystals + "/" + GameSession.Instance.RequiredCrystals +
+                " crystals | light " + Mathf.RoundToInt(opponent.Energy) + "% | " + rivalResult;
+        storedRemainingTime = Mathf.CeilToInt(GameSession.Instance.TimeRemaining);
         storedResult = true;
         ShadowRaceLocal.Cancel();
     }
 
     private string RivalStatus()
     {
+        if (storedResult) return storedRivalStatus;
         if (opponent == null) return "Rival: waiting";
         return "Rival: " + opponent.Crystals + "/" + GameSession.Instance.RequiredCrystals +
             " crystals | light " + Mathf.RoundToInt(opponent.Energy) + "% | " +
@@ -320,7 +329,7 @@ public sealed class ShadowRaceScreen : MonoBehaviour
             GUI.Label(new Rect(25, 62, 610, 40), waiting ? "Waiting to start" :
                 "You: " + session.crystalsCollected + "/" + session.RequiredCrystals + " crystals | light " +
                 Mathf.RoundToInt(LampController.Instance == null ? 0f : LampController.Instance.Energy) +
-                "% | time " + Mathf.CeilToInt(session.TimeRemaining), body);
+                "% | time " + (resolved ? storedRemainingTime : Mathf.CeilToInt(session.TimeRemaining)), body);
             body.normal.textColor = Pink;
             GUI.Label(new Rect(640, 62, 600, 40), RivalStatus(), body);
             body.normal.textColor = Color.white;
