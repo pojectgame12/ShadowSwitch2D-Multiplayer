@@ -100,7 +100,7 @@ Then open `Assets/Scenes/MainMenu.unity` and press Play. For a two-client deskto
 | WebGL build and public itch.io page | Published; public page and Web Player entry point accessible |
 | Two-player race in published WebGL build | Pending final browser verification |
 | Final updated HUD / unusual race outcomes / EditMode test suite | Pending final verification |
-| GitHub Actions course linter | Verify against the final pushed commit |
+| GitHub Actions course linter | Passed ✅ |
 
 See the [detailed acceptance checklist](MULTIPLAYER_TESTS.md) for the distinction between observed and pending tests.
 
