@@ -83,14 +83,14 @@ public sealed class MobileTouchHUD : MonoBehaviour
         Hold("JUMP", TouchControlButton.Action.Jump, true, 18, 16, 116, 90);
         if (!ShadowRaceLocal.Active)
         {
-            Command("MENU", -60, () => {
-                if (ShadowCampaignRuntime.Current != null) ShadowCampaignProgress.ReturnToHub();
+             Command("MENU", -60, () =>
+{                if (ShadowCampaignRuntime.Current != null) ShadowCampaignProgress.ReturnToHub();
                 else SceneManager.LoadScene("MainMenu");
             });
             Command("RETRY", 60, () => SceneManager.LoadScene(SceneManager.GetActiveScene().name));
             if (ShadowCampaignRuntime.Current != null)
-                Command("HINT", 0, () => {
-                    if (ShadowCampaignRuntime.Current != null) ShadowCampaignRuntime.Current.ShowHint();
+    Command("HINT", 0, () =>
+    {                    if (ShadowCampaignRuntime.Current != null) ShadowCampaignRuntime.Current.ShowHint();
                 }, 74);
         }
         RefreshSafeArea();
