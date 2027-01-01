@@ -25,6 +25,7 @@ public static class ShadowRaceSetup
 
         AddDefine(NamedBuildTarget.Standalone);
         AddDefine(NamedBuildTarget.WebGL);
+        AddDefine(NamedBuildTarget.Android);
         Debug.Log("Shadow Race: Fusion symbols enabled. Wait for script compilation, then choose 2 - Generate network prefab.");
     }
 

@@ -100,7 +100,7 @@ Then open `Assets/Scenes/MainMenu.unity` and press Play. For a two-client deskto
 | WebGL build and public itch.io page | Published; public page and Web Player entry point accessible |
 | Two-player race in published WebGL build | Pending final browser verification |
 | Final updated HUD / unusual race outcomes / EditMode test suite | Pending final verification |
-| GitHub Actions course linter | Verify against the final pushed commit |
+| GitHub Actions course linter | Passed ✅ |
 
 See the [detailed acceptance checklist](MULTIPLAYER_TESTS.md) for the distinction between observed and pending tests.
 
@@ -116,3 +116,12 @@ The original Shadow Switch 2D game, single-player levels, Homework 7 playtests a
 
 - [Photon Fusion Shared Mode — getting started](https://doc.photonengine.com/fusion/v2/tutorials/shared-mode-basics/1-getting-started)
 - [Photon Fusion Network Runner](https://doc.photonengine.com/fusion/v2/manual/network-runner)
+
+---
+
+## Homework 10 – final game / Android preparation
+
+See [Homework 10 – Start here](Homework10/START_HERE_HE.md) for the updated source, mobile controls, APK exporter, trailer, peer playtest templates and competition registration.
+Android installation/build instructions: [ANDROID_BUILD_HE.md](Homework10/ANDROID_BUILD_HE.md).
+Mobile controls: LEFT/RIGHT, JUMP, LIGHT, AIM +/-; MENU/RETRY/HINT in single-player levels. On Android multiplayer, tap ENTER CODE to use the system keyboard, and COPY to share the room code.
+The updated source has not yet been compiled or tested in Unity/Android; run the [final test plan](Homework10/FINAL_TEST_PLAN_HE.md) on actual devices before uploading. Peer review requires actual gameplay of another team's game.

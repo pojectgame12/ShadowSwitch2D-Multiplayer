@@ -29,7 +29,7 @@ public sealed class GameMenuUI : MonoBehaviour
         if (menuType == MenuType.Main)
         {
             GUI.Label(new Rect(320, 125, 640, 76), "SHADOW SWITCH", title);
-            GUI.Label(new Rect(330, 195, 620, 59), "Homework 7 | Choose any level", body);
+            GUI.Label(new Rect(330, 195, 620, 59), "Turn shadows into bridges. Race the light.", body);
             if (GUI.Button(new Rect(455, 259, 370, 57), "OPENING / TUTORIAL", button))
             {
                 ShadowCampaignProgress.LeaveCampaign();

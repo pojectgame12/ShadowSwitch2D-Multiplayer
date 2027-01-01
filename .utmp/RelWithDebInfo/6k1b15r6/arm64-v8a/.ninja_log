@@ -1,0 +1,12 @@
+# ninja log v5
+148	572	8205344417234803	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	68b26dcfa8fece58
+576	920	8205344420340094	C:/Users/ahmad/Downloads/ShadowSwitch2D_Multiplayer/ShadowSwitch2D_Multiplayer/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6k1b15r6/obj/arm64-v8a/libswappywrapper.so	6186415df83c3630
+83	6726	8205344478220697	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	dd883d0de81ab3e9
+64	6742	8205344478368540	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	9ef1a9eb1f41dcb0
+102	6777	8205344479064439	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	3a9898c24c3f89f4
+1	6790	8205344479152368	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	3c568794deaf6980
+15	6932	8205344480619675	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	ce1f2a10381b0f25
+47	7232	8205344483752363	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	9c8b5e4aeed26a55
+121	7253	8205344483952273	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	94d835678184c11a
+31	7369	8205344485042893	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	b91297160d807b8c
+7370	7575	8205344487197107	C:/Users/ahmad/Downloads/ShadowSwitch2D_Multiplayer/ShadowSwitch2D_Multiplayer/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6k1b15r6/obj/arm64-v8a/libgame.so	4db825cb1583b598

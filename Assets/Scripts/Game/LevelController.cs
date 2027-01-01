@@ -48,16 +48,22 @@ public sealed class LevelController : MonoBehaviour
     private void OnGUI()
     {
         if (ShadowRaceLocal.Active) return;
+        const float width = ShadowGameTuning.ReferenceScreenWidth;
+        const float height = ShadowGameTuning.ReferenceScreenHeight;
+        Matrix4x4 previous = GUI.matrix;
+        float scale = Mathf.Min(Screen.width / width, Screen.height / height);
+        GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width - width * scale) / 2f,
+            (Screen.height - height * scale) / 2f, 0f), Quaternion.identity, Vector3.one * scale);
         GUIStyle label = new GUIStyle(GUI.skin.label)
         {
-            fontSize = Mathf.Max(17, Mathf.RoundToInt(Screen.height * .028f)),
+            fontSize = 20,
             fontStyle = FontStyle.Bold
         };
         label.normal.textColor = new Color(.8f, 1f, 1f);
 
         GameSession session = GameSession.Instance;
         float energy = LampController.Instance != null ? LampController.Instance.Energy : session.remainingEnergy;
-        GUI.Box(new Rect(12, 12, Mathf.Min(800, Screen.width - 24), 113), "");
+        GUI.Box(new Rect(12, 12, 800, 113), "");
         bool campaign = ShadowCampaignRuntime.Current != null;
         string headline = campaign ?
             "SHADOW SWITCH  |  STAGE " + ShadowCampaignRuntime.Current.stage + ": " +
@@ -69,13 +75,14 @@ public sealed class LevelController : MonoBehaviour
             "  |  TIME: " + Mathf.CeilToInt(session.TimeRemaining), label);
         GUIStyle helper = new GUIStyle(GUI.skin.box)
         {
-            fontSize = Mathf.Max(13, Mathf.RoundToInt(Screen.height * .020f)),
+            fontSize = 17,
             alignment = TextAnchor.MiddleCenter
         };
         string help = "A/D: move  |  SPACE: jump  |  E: lamp  |  J/L or mouse: aim  |  R: retry" +
             (campaign ? "  |  H: hint" : "");
-        GUI.Box(new Rect(Mathf.Max(5, (Screen.width - 800) / 2), Screen.height - 56,
-            Mathf.Min(800, Screen.width - 10), 40), help, helper);
+        if (!MobileTouchHUD.Mobile) GUI.Box(new Rect((width - 800) / 2, height - 56,
+            800, 40), help, helper);
         if (Time.time < statusUntil) GUI.Label(new Rect(27, 90, 740, 34), status, label);
+        GUI.matrix = previous;
     }
 }

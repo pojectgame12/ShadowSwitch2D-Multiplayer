@@ -37,6 +37,7 @@ public sealed class ShadowRaceScreen : MonoBehaviour
     private string storedResultTitle;
     private string storedRivalStatus;
     private int storedRemainingTime;
+    private TouchScreenKeyboard roomKeyboard;
 #endif
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -67,6 +68,9 @@ public sealed class ShadowRaceScreen : MonoBehaviour
     private void OnDestroy()
     {
         GameEvents.StatusMessage -= ShowStatus;
+#if SHADOW_FUSION
+        if (roomKeyboard != null) roomKeyboard.active = false;
+#endif
         if (Instance == this) Instance = null;
 #if SHADOW_FUSION
         if (runner != null && runner.IsRunning && !leaving) _ = runner.Shutdown();
@@ -77,6 +81,16 @@ public sealed class ShadowRaceScreen : MonoBehaviour
     {
         if (LocalPlayer == null) LocalPlayer = FindFirstObjectByType<PlayerController>();
 #if SHADOW_FUSION
+        if (roomKeyboard != null && roomKeyboard.status != TouchScreenKeyboard.Status.Visible)
+        {
+            if (roomKeyboard.status == TouchScreenKeyboard.Status.Done)
+            {
+                string entered = ShadowRaceLocal.NormalizeCode(roomKeyboard.text);
+                code = entered.Length > ShadowRaceLocal.CodeLength
+                    ? entered.Substring(0, ShadowRaceLocal.CodeLength) : entered;
+            }
+            roomKeyboard = null;
+        }
         if (!connected || leaving || aborted || storedResult) return;
         if (runner == null || !runner.IsRunning)
         {
@@ -328,6 +342,7 @@ public sealed class ShadowRaceScreen : MonoBehaviour
             GUI.Box(new Rect(18, 14, 1244, 95), "");
             GUI.Label(new Rect(35, 16, 400, 42), "SHADOW SWITCH | RACE", hudTitle);
             GUI.Label(new Rect(455, 17, 500, 39), "ROOM " + code + " | " + PlayerCount + "/" + ShadowRaceLocal.Capacity + " players", body);
+            if (GUI.Button(new Rect(950, 23, 100, 38), "COPY", button)) GUIUtility.systemCopyBuffer = code;
             if (GUI.Button(new Rect(1060, 23, 185, 38), "LEAVE", button)) Leave();
             GameSession session = GameSession.Instance;
             GUI.Label(new Rect(25, 62, 610, 40), waiting ? "Waiting to start" :
@@ -350,7 +365,7 @@ public sealed class ShadowRaceScreen : MonoBehaviour
                     aborted || waiting ? message : "Waiting for the other player's result.", body);
                 if (GUI.Button(new Rect(470, 424, 340, 55), "LEAVE ROOM", button)) Leave();
             }
-            else
+            else if (!MobileTouchHUD.Mobile)
             {
                 GUI.Box(new Rect(190, 625, 900, 42), "A/D: move  |  SPACE: jump  |  E: lamp  |  J/L or mouse: aim", body);
             }
@@ -363,9 +378,17 @@ public sealed class ShadowRaceScreen : MonoBehaviour
             GUI.Label(new Rect(350, 246, 580, 70),
                 "Two players. Same original level. The first to collect the crystal and reach the exit wins.", body);
 #if SHADOW_FUSION
-            GUI.enabled = !connecting && !leaving;
+            GUI.enabled = !connecting && !leaving && roomKeyboard == null;
             if (GUI.Button(new Rect(350, 325, 265, 53), "CREATE ROOM", button)) _ = Connect(true);
-            code = GUI.TextField(new Rect(640, 325, 280, 53), code, ShadowRaceLocal.CodeLength, field);
+            if (MobileTouchHUD.Mobile)
+            {
+                if (GUI.Button(new Rect(640, 325, 280, 53),
+                    string.IsNullOrEmpty(code) ? "ENTER CODE" : code, button) && roomKeyboard == null)
+                    roomKeyboard = TouchScreenKeyboard.Open(code, TouchScreenKeyboardType.ASCIICapable,
+                        false, false, false, false, "6-character room code", ShadowRaceLocal.CodeLength);
+            }
+            else code = GUI.TextField(new Rect(640, 325, 280, 53), code, ShadowRaceLocal.CodeLength, field);
+            GUI.enabled = !connecting && !leaving && roomKeyboard == null;
             if (GUI.Button(new Rect(640, 385, 280, 53), "JOIN ROOM", button)) _ = Connect(false);
             GUI.Label(new Rect(330, 438, 620, 65), message, body);
 #else

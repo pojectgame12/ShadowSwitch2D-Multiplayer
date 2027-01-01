@@ -31,7 +31,7 @@ public sealed class ShadowCampaignResultUI : MonoBehaviour
         {
             int failures = ShadowCampaignProgress.Failures(r.stage);
             GUI.Label(new Rect(250, 315, 780, 75), r.reason + "\nFailed attempts here: " + failures +
-                (failures >= ShadowGameTuning.HintAfterFailures ? ". Press H during play for a hint." : ""), label);
+                (failures >= ShadowGameTuning.HintAfterFailures ? (MobileTouchHUD.Mobile ? ". Tap HINT during play for a hint." : ". Press H during play for a hint.") : ""), label);
             if (failures >= ShadowGameTuning.OfferApprenticeAfterFailures && ShadowCampaignProgress.SelectedDifficulty != ShadowCampaignProgress.Difficulty.Apprentice &&
                 GUI.Button(new Rect(442, 403, 398, 48), "TRY APPRENTICE DIFFICULTY"))
                 ShadowCampaignProgress.SelectDifficulty(ShadowCampaignProgress.Difficulty.Apprentice);

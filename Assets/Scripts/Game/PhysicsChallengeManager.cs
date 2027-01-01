@@ -32,7 +32,7 @@ public sealed class PhysicsChallengeManager : MonoBehaviour
         { fontSize = Mathf.Max(16, Screen.height / 35), wordWrap = true };
         string text = completed
             ? "BONUS COMPLETE! You used a 3D CharacterController and physical puzzle."
-            : "PHYSICS BONUS (3D)  |  WASD: move   SPACE: jump   E: push (Raycast)   R: retry\n" +
+            : (MobileTouchHUD.Mobile ? "PHYSICS BONUS (3D) | Move, Jump and Push using touch buttons.\n" : "PHYSICS BONUS (3D)  |  WASD: move   SPACE: jump   E: push (Raycast)   R: retry\n") +
               "Push the crate to the pressure plate, then enter the portal.\nPlate: " +
               (plate != null && plate.IsPressed ? "ACTIVE" : "INACTIVE");
         GUI.Box(new Rect(10, 10, Screen.width - 20, 115), text, style);
@@ -40,7 +40,7 @@ public sealed class PhysicsChallengeManager : MonoBehaviour
             GUI.Box(new Rect(10, 130, Screen.width - 20, 50), hint, style);
         if (completed && GUI.Button(new Rect(Screen.width / 2f - 110f, 150f, 220f, 55f), "MAIN MENU"))
             SceneManager.LoadScene("MainMenu");
-        if (GUI.Button(new Rect(10, Screen.height - 55, 160, 45), "MAIN MENU"))
+        if (!MobileTouchHUD.Mobile && GUI.Button(new Rect(10, Screen.height - 55, 160, 45), "MAIN MENU"))
             SceneManager.LoadScene("MainMenu");
     }
 }

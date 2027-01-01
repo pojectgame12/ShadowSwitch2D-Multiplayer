@@ -56,20 +56,27 @@ public sealed class ShadowTutorial : MonoBehaviour
     }
     private void OnGUI()
     {
-        float width = Mathf.Min(Screen.width - 24f, 760f);
+        const float width = 760f;
+        const float referenceWidth = ShadowGameTuning.ReferenceScreenWidth;
+        const float referenceHeight = ShadowGameTuning.ReferenceScreenHeight;
+        Matrix4x4 previous = GUI.matrix;
+        float scale = Mathf.Min(Screen.width / referenceWidth, Screen.height / referenceHeight);
+        GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width - referenceWidth * scale) / 2f,
+            (Screen.height - referenceHeight * scale) / 2f, 0f), Quaternion.identity, Vector3.one * scale);
         GUIStyle style = new GUIStyle(GUI.skin.box) { fontSize = 19, wordWrap = true, alignment = TextAnchor.MiddleCenter };
         string message;
         switch (step)
         {
             case 0: message = "NOOR: The valley has lost its light. MAYA: Aim the ancient lamp to turn shadows into bridges."; break;
-            case 1: message = "1 / 5   Move with A / D or arrow keys."; break;
-            case 2: message = "2 / 5   Press SPACE to jump."; break;
-            case 3: message = "3 / 5   Approach the lamp and press E to turn it on."; break;
-            case 4: message = "4 / 5   Aim with J / L or click the obelisk."; break;
+            case 1: message = MobileTouchHUD.Mobile ? "1 / 5   Hold LEFT or RIGHT to move." : "1 / 5   Move with A / D or arrow keys."; break;
+            case 2: message = MobileTouchHUD.Mobile ? "2 / 5   Tap JUMP." : "2 / 5   Press SPACE to jump."; break;
+            case 3: message = MobileTouchHUD.Mobile ? "3 / 5   Approach the lamp and tap LIGHT." : "3 / 5   Approach the lamp and press E to turn it on."; break;
+            case 4: message = MobileTouchHUD.Mobile ? "4 / 5   Hold AIM - or AIM + to aim at the obelisk." : "4 / 5   Aim with J / L or click the obelisk."; break;
             default: message = "5 / 5   Collect the crystal and cross the solid shadow bridge to the exit."; break;
         }
-        GUI.Box(new Rect((Screen.width - width) / 2f, 132f, width, 78f), message, style);
-        if (GUI.Button(new Rect(Screen.width - 142f, 12f, 130f, 34f), "LEVEL MENU")) SceneManager.LoadScene("MainMenu");
+        GUI.Box(new Rect((referenceWidth - width) / 2f, 132f, width, 78f), message, style);
+        if (!MobileTouchHUD.Mobile && GUI.Button(new Rect(referenceWidth - 142f, 12f, 130f, 34f), "LEVEL MENU")) SceneManager.LoadScene("MainMenu");
+        GUI.matrix = previous;
     }
     private void OnDestroy() { if (settings != null) Destroy(settings); }
 }

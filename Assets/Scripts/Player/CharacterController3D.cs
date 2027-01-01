@@ -17,17 +17,20 @@ public sealed class CharacterController3D : MonoBehaviour
     {
         float horizontal = Input.GetAxisRaw("Horizontal");
         float vertical = Input.GetAxisRaw("Vertical");
+        horizontal = Mathf.Clamp(horizontal + (MobileInputState.right ? 1f : 0f) - (MobileInputState.left ? 1f : 0f), -1f, 1f);
+        vertical = Mathf.Clamp(vertical + (MobileInputState.forward ? 1f : 0f) - (MobileInputState.backward ? 1f : 0f), -1f, 1f);
         Vector3 planar = new Vector3(horizontal, 0f, vertical).normalized;
         if (planar.sqrMagnitude > .01f) transform.forward = planar;
 
         if (controller.isGrounded && verticalVelocity < 0f) verticalVelocity = -1f;
-        if (controller.isGrounded && Input.GetKeyDown(KeyCode.Space)) verticalVelocity = jumpSpeed;
+        bool jump = Input.GetKeyDown(KeyCode.Space) | MobileInputState.ConsumeJump();
+        if (controller.isGrounded && jump) verticalVelocity = jumpSpeed;
         verticalVelocity += Gravity * Time.deltaTime;
         Vector3 displacement = (planar * moveSpeed + Vector3.up * verticalVelocity) * Time.deltaTime;
         controller.Move(displacement);
 
         // Interact with a physics crate in front of the character.
-        if (Input.GetKeyDown(KeyCode.E))
+        if (Input.GetKeyDown(KeyCode.E) | MobileInputState.ConsumePush())
         {
             Vector3 origin = transform.position + Vector3.up * 1f;
             if (Physics.Raycast(origin, transform.forward, out RaycastHit hit, 2.4f))

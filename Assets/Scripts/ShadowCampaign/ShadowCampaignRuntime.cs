@@ -94,7 +94,7 @@ public sealed class ShadowCampaignRuntime : MonoBehaviour
     {
         UsedHint = true;
         string hint;
-        if (stage == ShadowGameTuning.FirstStage) hint = "MAYA: Stand near the lamp, press E, and aim at the obelisk with J/L or mouse.";
+        if (stage == ShadowGameTuning.FirstStage) hint = MobileTouchHUD.Mobile ? "MAYA: Stand near the lamp, tap LIGHT, and hold AIM - or AIM + toward the obelisk." : "MAYA: Stand near the lamp, press E, and aim at the obelisk with J/L or mouse.";
         else if (stage == ShadowGameTuning.ArchiveStage) hint = "MAYA: Collect the first crystal BEFORE the bridge. The second is across it.";
         else hint = "MAYA: Observe the red patrol. Cross the bridge after it passes; conserve light.";
         ShowLore("HINT", hint);
@@ -127,7 +127,8 @@ public sealed class ShadowCampaignRuntime : MonoBehaviour
     private void OnGUI()
     {
         if (!enabled) return;
-        float scale = Mathf.Max(MinimumPreviewScale, Mathf.Min(Screen.width / ShadowGameTuning.ReferenceScreenWidth, Screen.height / ShadowGameTuning.ReferenceScreenHeight));
+        float scale = Mathf.Min(Screen.width / ShadowGameTuning.ReferenceScreenWidth, Screen.height / ShadowGameTuning.ReferenceScreenHeight);
+        if (!MobileTouchHUD.Mobile) scale = Mathf.Max(MinimumPreviewScale, scale);
         Matrix4x4 prior = GUI.matrix;
         GUI.matrix = Matrix4x4.TRS(new Vector3((Screen.width - ShadowGameTuning.ReferenceScreenWidth * scale) / 2f,
             (Screen.height - ShadowGameTuning.ReferenceScreenHeight * scale) / 2f, 0f), Quaternion.identity, new Vector3(scale, scale, 1f));
@@ -135,11 +136,11 @@ public sealed class ShadowCampaignRuntime : MonoBehaviour
         GUI.Box(new Rect(920, 15, 340, 88), "STAGE " + stage + ": " + ShadowCampaignProgress.StageTitle(stage) +
             "\n" + ShadowCampaignProgress.SelectedDifficulty + (ShadowLiveOps.IsActive ? " | ECLIPSE NIGHT" : ""), notice);
         if (ShadowCampaignProgress.Failures(stage) >= ShadowGameTuning.HintAfterFailures)
-            GUI.Box(new Rect(920, 110, 340, 45), "Stuck? Press H for a hint", notice);
+            GUI.Box(new Rect(920, 110, 340, 45), MobileTouchHUD.Mobile ? "Stuck? Tap HINT" : "Stuck? Press H for a hint", notice);
         if (Time.unscaledTime < bridgeFeedbackUntil)
             GUI.Box(new Rect(410, 130, 460, 40), bridgeText, notice);
         if (Time.unscaledTime < loreUntil)
-            GUI.Box(new Rect(260, 570, 760, 80), loreText, notice);
+            GUI.Box(new Rect(260, MobileTouchHUD.Mobile ? 465 : 570, 760, 80), loreText, notice);
         if (showingIntro)
         {
             GUI.Box(new Rect(170, 160, 940, 390), "");
@@ -148,7 +149,7 @@ public sealed class ShadowCampaignRuntime : MonoBehaviour
             GUI.Label(new Rect(220, 180, 840, 65), "SHADOW SWITCH - " + ShadowCampaignProgress.StageTitle(stage), heading);
             GUI.Label(new Rect(240, 262, 800, 145), IntroText(), new GUIStyle(GUI.skin.label)
             { fontSize = 25, wordWrap = true, alignment = TextAnchor.MiddleCenter, normal = { textColor = Color.white } });
-            if (GUI.Button(new Rect(480, 437, 320, 62), "START / ENTER")) CloseIntro();
+            if (GUI.Button(new Rect(480, 437, 320, 62), MobileTouchHUD.Mobile ? "START" : "START / ENTER")) CloseIntro();
         }
         GUI.matrix = prior;
     }
@@ -157,7 +158,7 @@ public sealed class ShadowCampaignRuntime : MonoBehaviour
     {
         switch (stage)
         {
-            case ShadowGameTuning.FirstStage: return "NOOR: The valley is dark. MAYA: Stand near the lamp and make the first bridge.\nCollect one crystal and reach the door. Press H if you need help.";
+            case ShadowGameTuning.FirstStage: return "NOOR: The valley is dark. MAYA: Stand near the lamp and make the first bridge.\nCollect one crystal and reach the door. " + (MobileTouchHUD.Mobile ? "Tap HINT if you need help." : "Press H if you need help.");
             case ShadowGameTuning.ArchiveStage: return "MAYA: The safety archive survived beyond the broken bridge.\nCollect TWO crystals and find the archive terminal on the other side.";
             default: return "GREY WARDEN: Entry prohibited. A moving security sentinel now guards the bridge.\nTime your crossing, collect TWO crystals and reach the beacon core.";
         }
